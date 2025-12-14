@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostSpace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="heading">
+        <h1>PostSpace</h1>
+    </div>
+    <hr id="margin">
+    <%  for(post of posts){ %>
+            <br><br>
+            <div id="user">
+                <div id="username"><h2>@<%= post.username %></h2></div>
+                <div id="content"><h3><%= post.content %></h3></div>
+            </div>
+            <form style="display: inline-block;" method="get" action="http://localhost:3000/posts/<%=post.id%>"><button id="view_button">View Post</button></form>
+            <form style="display: inline-block;" method="get" action="http://localhost:3000/posts/<%=post.id%>/edit"><button id="edit_button">Edit Post</button></form>            
+            <form style="display: inline-block;" method="post" action="http://localhost:3000/posts/<%=post.id%>?_method=delete"><button id="delete_button">Delete Post</button></form>
+            <hr>
+    <%  } %>
+    <br><br>
+    <p><a id="link" href="http://localhost:3000/posts/new">Click Here</a> to Create a New Post</p>
+    
+</body>
+</html>

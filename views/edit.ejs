@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <br>
+    <h2>#<%=post.username%>'s Post</h2>
+    <hr>
+    <br>
+    <h3 style="font-style: normal; font-weight: 500;">Post ID : <%=post.id%></h3>
+    <br>
+    <h3 style="margin-left: 25px; font-size: 20px; font-style: normal; font-weight: 800;">Edit</h3>
+    <br>
+    <form method="post" action="http://localhost:3000/posts/<%=post.id%>?_method=patch"> <%# you may name _method as any else too %>
+        <textarea id="content_input" placeholder="Write your Post" name="content"><%= post.content %></textarea>
+        <br><br>
+        <button id="submit">Submit</button>
+    </form>
+</body>
+</html>
